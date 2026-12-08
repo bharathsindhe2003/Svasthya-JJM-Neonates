@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-B8xr6ykz.js";function t(e){Toastify({text:e,duration:3e3,newWindow:!0,close:!0,gravity:`top`,position:`center`,style:{background:`#2F89B3`},closeIcon:`<i class="material-icons" style="margin-left: auto;">close</i>`}).showToast()}var n=e((()=>{}));export{t as n,n as t};

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <!-- Meta, title, CSS, favicons, etc. -->
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="images/svasthyaicon2.ico" type="image/ico" />
+
+        <title>Svasthya | ContextAssesment</title>
+        <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+        <!-- Custom Theme Style -->
+      <script type="module" crossorigin src="./assets/context_ecg-BbJDcO8B.js"></script>
+      <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B8xr6ykz.js">
+      <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+      <link rel="modulepreload" crossorigin href="./assets/config-DN0qPmOR.js">
+      <link rel="modulepreload" crossorigin href="./assets/EchartGraphs-DMFf96vn.js">
+      <link rel="stylesheet" crossorigin href="./assets/context_ecg-B8jhAKNP.css">
+    </head>
+
+    <body class="nav-md">
+        <div class="container body">
+            <div class="main_container">
+                <div id="loader" style="position: fixed; top: 20%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; overflow: visible; z-index: 9999"></div>
+            </div>
+            <div class="right_col context-page context-ecg-page" role="main">
+                <div class="LiveSpecification">
+                    <div class="context-shell">
+                        <div class="context-monitor-layout context-monitor-layout--single">
+                            <section class="context-chart-column context-chart-column--single" aria-label="Context ECG chart">
+                                <article class="context-wave-card">
+                                    <div class="context-wave-card__header">
+                                        <div>
+                                            <p id="ContextSymptomName" class="context-section-kicker"></p>
+                                            <h2>Electrocardiogram (ECG)</h2>
+                                        </div>
+                                        <div class="context-wave-card__meta">
+                                            <span>ECG Date : <label id="contextecgdate"></label></span>
+                                            <span>ECG Time : <label id="contextecgtime"></label></span>
+                                        </div>
+                                    </div>
+                                    <div class="x_panel context-chart-panel">
+                                        <div class="x_content">
+                                            <div id="context_ecg_2"></div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+        <!-- Custom Theme Scripts -->
+
+        <!-- TODO: Add SDKs for Firebase products that you want to use
+	  https://firebase.google.com/docs/web/setup#available-libraries -->
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-auth.js"></script>
+    </body>
+</html>

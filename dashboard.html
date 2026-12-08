@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /> -->
+        <!-- Meta, title, CSS, favicons, etc. -->
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="./assets/svasthyaicon2-C4XXaFb5.ico" type="image/ico" />
+        <title>Svasthya | Dashboard</title>
+        <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+        <!-- <link href="./assets/css/incomingDialogbox.css" rel="stylesheet" /> -->
+        <!-- <link href="./assets/css/lightbox.css" rel="stylesheet" /> -->
+        <!-- Custom Theme Style -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-auth.js"></script>
+        <!-- <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-analytics.js"></script> -->
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-messaging.js"></script>
+
+      <script type="module" crossorigin src="./assets/dashboard-3Om4Jp0r.js"></script>
+      <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B8xr6ykz.js">
+      <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+      <link rel="modulepreload" crossorigin href="./assets/config-DN0qPmOR.js">
+      <link rel="modulepreload" crossorigin href="./assets/LeftandTopNavigation-DTwURc6F.js">
+      <link rel="stylesheet" crossorigin href="./assets/LeftandTopNavigation-ljMJBfLm.css">
+      <link rel="stylesheet" crossorigin href="./assets/dashboard-8j4vwf-P.css">
+    </head>
+    <body class="nav-md">
+        <div class="container body">
+            <div class="main_container">
+                <!-- top navigation -->
+                <div class="top_nav">
+                    <!-- <div class=""> -->
+                    <!-- Left: logo and title -->
+                    <div class="Lefthand">
+                        <a onclick="dashboardclick()" class="site_title"><img src="./assets/svasthyaicon-BU-LYilY.png" width="55" height="55" /> <span id="SvasthyaTitle">SVASTHYA &trade;</span></a>
+                    </div>
+                    <!-- Right: profile avatar, name & logout dropdown -->
+                    <div class="Righthand">
+                        <div class="profile-wrapper">
+                            <div id="profileToggle" class="profile-toggle">
+                                <div class="profile-avatar">
+                                    <i class="fa fa-user"></i>
+                                </div>
+                                <div class="profile-text">
+                                    <span id="DoctorName"></span>
+                                </div>
+                            </div>
+                            <div id="profileMenu" class="profile-menu">
+                                <a id="logout"><i class="fa fa-power-off"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="myModal" class="modal">
+                        <!-- Modal content -->
+                        <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <p id="content"></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /top navigation -->
+
+                <div id="loader">
+                    <!-- <a></a> -->
+                </div>
+            </div>
+            <!-- Patient details -->
+            <div class="right_col" role="main">
+                <div class="x_content">
+                    <div id="p_details" class="patient_details"></div>
+                </div>
+            </div>
+            <!-- <div id="lightbox">
+        <div id="lightboxcontainer"></div>
+        <div id="closebutton">&times;</div>
+      </div>
+      <div id="lightboxcontext">
+        <div id="lightboxcontainercontext"></div>
+        <div id="closebuttoncontext">&times;</div>
+      </div> -->
+        </div>
+        <div class="version-badge">Version 0.1.6</div>
+        <div id="myModal_2" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <iframe id="iframeContent_2"></iframe>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    </body>
+    <script>
+        function cardclick(id) {
+            localStorage.setItem("patient_unique_id", id);
+            location.href = "index.html?openpage=livecomponents";
+        }
+        function dashboardclick() {
+            localStorage.removeItem("patient_unique_id");
+            window.location.href = "dashboard.html";
+        }
+    </script>
+</html>

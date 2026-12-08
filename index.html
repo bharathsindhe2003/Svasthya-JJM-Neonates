@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /> -->
+        <!-- Meta, title, CSS, favicons, etc. -->
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!--<link rel="icon" href="images/favicon.ico" type="image/ico" />-->
+        <link rel="icon" href="./assets/svasthyaicon2-C4XXaFb5.ico" type="image/ico" />
+
+        <title>Svasthya | Live and History</title>
+        <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+        <!-- <script type="module" src="./assets/js/videoCall/index.js"></script> -->
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+        <!-- <link rel="stylesheet" href="./assets/js/videoCall/index.css" /> -->
+        <!-- <link href="./assets/css/lightbox.css" rel="stylesheet" /> -->
+
+        <!-- Custom Theme Style -->
+
+
+        <!-- <script src="https://cdn.firebase.com/js/client/2.2.1/firebase.js"></script> -->
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-auth.js"></script>
+        <!-- <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-analytics.js"></script> -->
+        <script src="https://www.gstatic.com/firebasejs/8.6.2/firebase-messaging.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+        <!-- <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.16.0.js"></script> -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+      <script type="module" crossorigin src="./assets/index-Dc3OBzhy.js"></script>
+      <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B8xr6ykz.js">
+      <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+      <link rel="modulepreload" crossorigin href="./assets/config-DN0qPmOR.js">
+      <link rel="modulepreload" crossorigin href="./assets/EchartGraphs-DMFf96vn.js">
+      <link rel="modulepreload" crossorigin href="./assets/LeftandTopNavigation-DTwURc6F.js">
+      <link rel="modulepreload" crossorigin href="./assets/toastmsg-C5w-pNeX.js">
+      <link rel="stylesheet" crossorigin href="./assets/LeftandTopNavigation-ljMJBfLm.css">
+      <link rel="stylesheet" crossorigin href="./assets/index-Dsa9LL7i.css">
+    </head>
+    <body class="nav-md">
+        <div class="container body">
+            <div class="main_container">
+                <div class="left_col scroll-view">
+                    <div class="nav_title">
+                        <a onclick="dashboardclick()" class="site_title"><img src="./assets/svasthyaicon-BU-LYilY.png" width="55" height="55" /> <span id="SvasthyaTitle">SVASTHYA &trade;</span></a>
+                    </div>
+
+                    <!-- menu profile quick info -->
+                    <div id="left_colomn_details" class="left_colomn_details">
+                        <div class="profile clearfix">
+                            <div class="profile_pic">
+                                <img id="PatientImg" alt="..." class="img-circle profile_img" />
+                            </div>
+                            <div id="profile_info" class="profile_info">
+                                <h2 id="PatientName"></h2>
+                                <h2 id="PatientGender"></h2>
+                                <h2 id="PatientAge"></h2>
+                                <h2 id="PatientHeight"></h2>
+                                <h2 id="PatientWeight"></h2>
+                            </div>
+                            <div class="profile_info2">
+                                <h2 id="PatientAilments"></h2>
+                                <h2 id="PatientMob"></h2>
+                                <h2 id="PatientEmail"></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                        <div class="menu_section">
+                            <ul class="nav side-menu">
+                                <li>
+                                    <a id="sidebarToggle" class="tablink" title="Toggle Sidebar"><i class="fa fa-bars"></i>&nbsp; </a>
+                                </li>
+                                <li>
+                                    <a class="tablink" id="defaultOpen" title="Live"><i class="fa fa-desktop"></i><span class="menu-text">&nbsp; Live</span></a>
+                                </li>
+                                <li>
+                                    <a class="tablink" id="openhistory" title="History"><i class="fa fa-bar-chart-o"></i><span class="menu-text">&nbsp; History</span></a>
+                                </li>
+                                <li>
+                                    <a class="tablink" id="openvitals" title="Configuration"><i class="fa fa-heart"></i><span class="menu-text">&nbsp; Configuration</span></a>
+                                </li>
+                                <li>
+                                    <a class="tablink" id="downloadExcel" title="ExcelDownload"><i class="fa fa-file-excel-o"></i><span class="menu-text">&nbsp; Reports</span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- top navigation -->
+                <div class="top_nav">
+                    <div class="nav_menu">
+                        <div class="Righthand">
+                            <span id="battery-percentage" style="color: white"></span>&nbsp; &nbsp;
+                            <a onclick="dashboardclick()"><i class="fa fa-home"></i> Dashboard &nbsp;</a>
+                            <span
+                                ><a id="logout"><i class="fa fa-power-off"></i> Logout</a></span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="LiveComponents" class="right_col" role="main">
+                <div class="live-shell">
+                    <div class="live-monitor-layout">
+                        <section class="live-chart-column" aria-label="Live waveform charts">
+                            <article class="live-wave-card" id="ecg-border">
+                                <div class="live-wave-card__header">
+                                    <div>
+                                        <h2>Electrocardiogram (ECG)</h2>
+                                    </div>
+                                    <div class="live-wave-card__meta">
+                                        <span>ECG Date : <label id="ecgdate"></label></span>
+                                        <span>ECG Time : <label id="ecgtime"></label></span>
+                                        <button id="toggleEcgParameters" class="live-ecg-parameters-toggle" type="button" aria-label="Show ECG parameters" aria-expanded="false" title="Show ECG parameters">
+                                            <img id="ecgParametersToggleIcon" alt="" aria-hidden="true" />
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="x_panel live-chart-panel">
+                                    <div id="LiveECGId"></div>
+                                </div>
+                            </article>
+
+                            <article class="live-wave-card" id="ppg-border">
+                                <div class="live-wave-card__header">
+                                    <div>
+                                        <h2>Photoplethysmogram (PPG)</h2>
+                                    </div>
+                                    <div class="live-wave-card__meta">
+                                        <span>PPG Date : <label id="ppgdate"></label></span>
+                                        <span>PPG Time : <label id="ppgtime"></label></span>
+                                    </div>
+                                </div>
+                                <div class="x_panel live-chart-panel">
+                                    <div id="LivePPGId"></div>
+                                </div>
+                            </article>
+
+                            <article class="live-wave-card" id="rr-border">
+                                <div class="live-wave-card__header">
+                                    <div>
+                                        <h2>Respiration Rate (RR)</h2>
+                                    </div>
+                                    <div class="live-wave-card__meta">
+                                        <span>RR Date : <label id="rrdate"></label></span>
+                                        <span>RR Time : <label id="rrtime"></label></span>
+                                    </div>
+                                </div>
+                                <div class="x_panel live-chart-panel">
+                                    <div id="LiveRRId"></div>
+                                </div>
+                            </article>
+                        </section>
+
+                        <aside class="live-vitals-column" aria-label="Live warning score and vital signs">
+                            <!-- <div class="live-ews-card">
+                                <div id="ews_id" class="ews_card_js">
+                                    <div class="ews_card">
+                                        <div id="ews_color1" class="ews_bar" style="padding-top: 5px">
+                                            <p class="ews_no" id="ews_id1"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <div id="ecg-parameters-table" style="display: none">
+                                <table class="parameter-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Heart Rate</td>
+                                            <td id="heartRateValue"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>P Duration</td>
+                                            <td id="pDurationValue"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>PR Interval</td>
+                                            <td id="prIntervalValue"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>QRS Duration</td>
+                                            <td id="qrsDurationValue"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>QT Interval</td>
+                                            <td id="qtIntervalValue"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>QTc Interval</td>
+                                            <td id="qtcIntervalValue"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <section class="live-vitals-surface">
+                                <div class="live-vitals-surface__header">
+                                    <div>
+                                        <h2>Vital Signs</h2>
+                                    </div>
+                                    <div class="live-vitals-surface__meta">
+                                        <span>Vital Date : <label id="sensordate"></label></span>
+                                        <span>Vital Time : <label id="sensortime"></label></span>
+                                    </div>
+                                </div>
+
+                                <div class="live-vitals-grid">
+                                    <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveHeartRateId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Heart Rate</h4>
+                                    </article>
+                                    <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveBloodOxygenId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Blood Oxygen</h4>
+                                    </article>
+                                    <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveTemperatureId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Temperature</h4>
+                                    </article>
+                                    <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveBloodPressureId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Blood Pressure</h4>
+                                    </article>
+                                    <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveRespirationRateId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Respiration Rate</h4>
+                                    </article>
+                                    <!-- <article class="live-vital-card">
+                                        <div class="live-vital-card__chart">
+                                            <div id="LiveAccelrationId" class="echartsgauges1"></div>
+                                        </div>
+                                        <h4 class="name_title">Activity</h4>
+                                    </article> -->
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+            <div id="HistoryComponents" class="right_col" role="main">
+                <div class="Horizontalclick">
+                    <button id="onehourbutton" class="Horizontaltablink" onclick="HorizontalNavigationBar('Hour', this, 'white')">Hour</button>
+                    <button id="onedaybutton" class="Horizontaltablink" onclick="HorizontalNavigationBar('Day', this, 'white')">Day</button>
+                    <button id="oneweekbutton" class="Horizontaltablink" onclick="HorizontalNavigationBar('Week', this, 'white')">Week</button>
+                    <button id="custombutton" class="Horizontaltablink" onclick="HorizontalNavigationBar('Custom', this, 'white')">Custom</button>
+                    <br />
+                </div>
+                <div id="Hour" class="tabcontent"></div>
+                <div id="Day" class="tabcontent"></div>
+                <div id="Week" class="tabcontent"></div>
+                <div id="Custom" class="tabcontent">
+                    <div class="DateRangePicker">
+                        <form>
+                            <label>From Date:</label>
+                            <input type="date" id="fromdate" name="fromdate" />
+                            <label>To Date:</label>
+                            <input type="date" id="todate" name="todate" />
+                            <button id="apply" class="buttonbar" type="button">Apply</button>
+                            <button id="cancel" class="buttonbar" type="button">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="loader"></div>
+
+                <div class="row" style="margin-right: 0; margin-left: 10px">
+                    <!-- Context Assessment echart_context -->
+                    <div class="col-md-6 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Context Assessment</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="context_assessment_echart_context" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ECG echart_content -->
+                    <div class="col-md-6 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>ECG</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="ecg_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-right: 0; margin-left: 10px">
+                    <!-- Heart Rate echart_content -->
+                    <div class="col-md-4 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Heart Rate</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="heart_rate_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blood Pressure echart_content -->
+                    <div class="col-md-4 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Blood Pressure</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="blood_pressure_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blood Oxygen echart_content -->
+                    <div class="col-md-4 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Blood Oxygen</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="spo2_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-right: 0; margin-left: 10px">
+                    <!-- Temperature echart_content -->
+                    <div class="col-md-6 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Temperature</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="temperature_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Respiration Rate echart_content -->
+                    <div class="col-md-6 col-sm-6 col-xs-12 Graphcard" style="padding-right: 15px; padding-left: 0">
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2>Respiration Rate</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div id="respiration_rate_echart_content" style="width: 95%; height: 250px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="VitalsComponents" class="right_col" role="main">
+                <section class="vitals-shell">
+                    <div class="vitals-hero">
+                        <div class="vitals-hero__heading">
+                            <p class="vitals-hero__eyebrow">Configuration</p>
+                            <div class="vitals-hero__actions">
+                                <span id="vitalsSaveStatus" class="vitals-save-status" aria-live="polite"></span>
+                                <button id="saveVitalsConfig" class="vitals-save-button" type="button">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="configuration vitals-grid">
+                        <article class="vital-card" data-vital-key="spo2">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Blood Oxygen</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="spo2rule">
+                                <div class="vital-values" data-vital-values="spo2">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="spo2min" type="number" inputmode="numeric" step="1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="spo2max" type="number" inputmode="numeric" step="1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vital-card" data-vital-key="hr">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Heart Rate</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="hrrule">
+                                <div class="vital-values" data-vital-values="hr">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="hrmin" type="number" inputmode="numeric" step="1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="hrmax" type="number" inputmode="numeric" step="1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vital-card" data-vital-key="temp">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Temperature</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="temprule">
+                                <div class="vital-values" data-vital-values="temp">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="tempmin" type="number" inputmode="decimal" step="0.1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="tempmax" type="number" inputmode="decimal" step="0.1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vital-card" data-vital-key="rr">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Respiratory Rate</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="rrrule">
+                                <div class="vital-values" data-vital-values="rr">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="rrmin" type="number" inputmode="numeric" step="1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="rrmax" type="number" inputmode="numeric" step="1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vital-card" data-vital-key="sbp">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Systolic Blood Pressure</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="sbprule">
+                                <div class="vital-values" data-vital-values="sbp">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="sbpmin" type="number" inputmode="numeric" step="1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="sbpmax" type="number" inputmode="numeric" step="1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vital-card" data-vital-key="dbp">
+                            <div class="vital-card__header">
+                                <div>
+                                    <h4>Diastolic Blood Pressure</h4>
+                                </div>
+                            </div>
+                            <div class="vital-rule" id="dbprule">
+                                <div class="vital-values" data-vital-values="dbp">
+                                    <label class="vital-field vital-field--min">
+                                        <span>Min</span>
+                                        <input id="dbpmin" type="number" inputmode="numeric" step="1" placeholder="Minimum" />
+                                    </label>
+                                    <label class="vital-field vital-field--max">
+                                        <span>Max</span>
+                                        <input id="dbpmax" type="number" inputmode="numeric" step="1" placeholder="Maximum" />
+                                    </label>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div id="incoming" class="right_col outgoing down" role="main"></div>
+
+        <!-- pop-up model for context assessment -->
+        <div id="myModal" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content" style="width: 98dvw; height: min(53dvh, 620px); top: 20%; overflow: hidden">
+                <span class="close">&times;</span>
+                <iframe id="iframeContent"></iframe>
+            </div>
+        </div>
+        <!-- pop-up model for bigger view -->
+        <div id="myModal_3" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content" style="width: min(96dvw, 1320px); height: min(74dvh, 620px); margin: 6dvh auto 0; overflow: hidden">
+                <span class="close">&times;</span>
+                <iframe id="iframeContent_3"></iframe>
+            </div>
+        </div>
+        <!-- pop-up model for ecg chart -->
+        <div id="myModal_2" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <iframe id="iframeContent_2"></iframe>
+            </div>
+        </div>
+        <!-- <div id="lightbox">
+      <div id="lightboxcontainer"></div>
+      <div id="closebutton">&times;</div>
+    </div>
+    <div id="lightboxcontext">
+      <div id="lightboxcontainercontext"></div>
+      <div id="closebuttoncontext">&times;</div>
+    </div> -->
+
+        <!-- Custom Theme Scripts -->
+
+        <div class="version-badge">Version 0.1.6</div>
+    </body>
+    <script>
+        function HorizontalNavigationBar(pageName, elmnt, color) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("Horizontaltablink");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].style.backgroundColor = "";
+                tablinks[i].style.color = "";
+            }
+            document.getElementById(pageName).style.display = "block";
+            elmnt.style.backgroundColor = color;
+            elmnt.style.color = "#1083b1";
+        }
+    </script>
+    <script>
+        (function () {
+            const sectionIds = ["LiveComponents", "HistoryComponents", "VitalsComponents"];
+            const sectionDisplayModes = {
+                LiveComponents: "flex",
+                HistoryComponents: "block",
+                VitalsComponents: "block",
+            };
+            const sidebarTargets = {
+                defaultOpen: "LiveComponents",
+                openhistory: "HistoryComponents",
+                openvitals: "VitalsComponents",
+            };
+
+            function resizeVisibleCharts() {
+                if (!window.echarts) {
+                    return;
+                }
+
+                const visibleSection = sectionIds.map((id) => document.getElementById(id)).find((section) => section && section.style.display !== "none");
+                if (!visibleSection) {
+                    return;
+                }
+
+                const nodes = visibleSection.querySelectorAll(
+                    "[_echarts_instance_], #LiveECGId, #LivePPGId, #LiveRRId, #LiveHeartRateId, #LiveBloodOxygenId, #LiveTemperatureId, #LiveBloodPressureId, #LiveRespirationRateId, #LiveAccelrationId,  #context_assessment_echart_context, #ecg_echart_content, #heart_rate_echart_content, #blood_pressure_echart_content, #spo2_echart_content, #temperature_echart_content, #respiration_rate_echart_content",
+                );
+                const seen = new Set();
+
+                nodes.forEach((node) => {
+                    if (!node || seen.has(node)) {
+                        return;
+                    }
+                    seen.add(node);
+
+                    const instance = window.echarts.getInstanceByDom(node);
+                    if (!instance) {
+                        return;
+                    }
+
+                    try {
+                        instance.resize({ animation: { duration: 0 } });
+                    } catch {
+                        try {
+                            instance.resize();
+                        } catch {
+                            // ignore
+                        }
+                    }
+                });
+            }
+
+            function showMainSection(sectionId, trigger) {
+                const url = new URL(window.location.href);
+                url.searchParams.set("openpage", sectionId.toLowerCase());
+                window.history.replaceState(window.history.state, "", url);
+
+                sectionIds.forEach((id) => {
+                    const section = document.getElementById(id);
+                    if (section) {
+                        section.style.display = id === sectionId ? sectionDisplayModes[id] || "block" : "none";
+                    }
+                });
+
+                document.querySelectorAll("#sidebar-menu .tablink").forEach((link) => {
+                    if (link.id === "sidebarToggle") {
+                        return;
+                    }
+                    link.style.backgroundColor = "";
+                });
+
+                if (trigger) {
+                    trigger.style.backgroundColor = "#0f7fb893";
+                }
+
+                requestAnimationFrame(() => {
+                    window.dispatchEvent(new Event("resize"));
+                    resizeVisibleCharts();
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                Object.entries(sidebarTargets).forEach(([triggerId, sectionId]) => {
+                    const trigger = document.getElementById(triggerId);
+                    if (!trigger) {
+                        return;
+                    }
+
+                    trigger.addEventListener("click", (event) => {
+                        event.preventDefault();
+                        showMainSection(sectionId, trigger);
+                    });
+                });
+
+                const openpage = new URLSearchParams(window.location.search).get("openpage")?.toLowerCase();
+                const triggerId = Object.entries(sidebarTargets).find(([, sectionId]) => sectionId.toLowerCase() === openpage)?.[0];
+                document.getElementById(triggerId || "defaultOpen")?.click();
+            });
+
+            const body = document.body;
+            const collapsed = localStorage.getItem("sidebarCollapsed") === "1";
+            body.classList.toggle("nav-sm", collapsed);
+            body.classList.toggle("nav-md", !collapsed);
+
+            document.getElementById("sidebarToggle")?.addEventListener("click", () => {
+                const isCollapsed = body.classList.toggle("nav-sm");
+                body.classList.toggle("nav-md", !isCollapsed);
+                localStorage.setItem("sidebarCollapsed", isCollapsed ? "1" : "0");
+                window.dispatchEvent(new Event("sidebar:toggled"));
+            });
+        })();
+    </script>
+    <script>
+        function dashboardclick() {
+            localStorage.removeItem("patient_unique_id");
+            window.location.href = "dashboard.html";
+        }
+    </script>
+</html>
