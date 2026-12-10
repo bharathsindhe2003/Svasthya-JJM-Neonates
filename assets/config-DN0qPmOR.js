@@ -1,1 +1,16 @@
-import{n as e}from"./rolldown-runtime-B8xr6ykz.js";var t,n,r=e((()=>{t={apiKey:`AIzaSyAP8fzmYniPZKG8anSaH_nbS_dN6jlhBBE`,authDomain:`svasthya-neonates-development.firebaseapp.com`,databaseURL:`https://svasthya-neonates-development-default-rtdb.firebaseio.com`,projectId:`svasthya-neonates-development`,storageBucket:`svasthya-neonates-development.firebasestorage.app`,messagingSenderId:`379328099636`,appId:`1:379328099636:web:afa79ec13266c33ba1a161`},n=firebase.initializeApp(t)}));export{r as n,n as t};
+import { n as e } from "./rolldown-runtime-B8xr6ykz.js";
+var t,
+    n,
+    r = e(() => {
+        ((t = {
+            apiKey: "AIzaSyDK9k74wLkqLoh9j6qaelnPSnfvdG5bmBQ",
+            authDomain: "svasthya-jjm-neonates.firebaseapp.com",
+            databaseURL: "https://svasthya-jjm-neonates-default-rtdb.firebaseio.com",
+            projectId: "svasthya-jjm-neonates",
+            storageBucket: "svasthya-jjm-neonates.firebasestorage.app",
+            messagingSenderId: "512081970632",
+            appId: "1:512081970632:web:3acddd7d4021f37a0facfd",
+        }),
+            (n = firebase.initializeApp(t)));
+    });
+export { r as n, n as t };

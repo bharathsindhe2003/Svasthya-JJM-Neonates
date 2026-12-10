@@ -4,21 +4,13 @@ importScripts("https://www.gstatic.com/firebasejs/8.6.2/firebase-messaging.js");
 // imports are not supported here. Firebase is initialized separately in this
 // worker; we do not import the browser config module.
 const firebaseConfig = {
-    // apiKey: "AIzaSyDK9k74wLkqLoh9j6qaelnPSnfvdG5bmBQ",
-    // authDomain: "svasthya-jjm-neonates.firebaseapp.com",
-    // databaseURL: "https://svasthya-jjm-neonates-default-rtdb.firebaseio.com",
-    // projectId: "svasthya-jjm-neonates",
-    // storageBucket: "svasthya-jjm-neonates.firebasestorage.app",
-    // messagingSenderId: "512081970632",
-    // appId: "1:512081970632:web:3acddd7d4021f37a0facfd",
-
-    apiKey: "AIzaSyAP8fzmYniPZKG8anSaH_nbS_dN6jlhBBE",
-    authDomain: "svasthya-neonates-development.firebaseapp.com",
-    databaseURL: "https://svasthya-neonates-development-default-rtdb.firebaseio.com",
-    projectId: "svasthya-neonates-development",
-    storageBucket: "svasthya-neonates-development.firebasestorage.app",
-    messagingSenderId: "379328099636",
-    appId: "1:379328099636:web:afa79ec13266c33ba1a161",
+    apiKey: "AIzaSyDK9k74wLkqLoh9j6qaelnPSnfvdG5bmBQ",
+    authDomain: "svasthya-jjm-neonates.firebaseapp.com",
+    databaseURL: "https://svasthya-jjm-neonates-default-rtdb.firebaseio.com",
+    projectId: "svasthya-jjm-neonates",
+    storageBucket: "svasthya-jjm-neonates.firebasestorage.app",
+    messagingSenderId: "512081970632",
+    appId: "1:512081970632:web:3acddd7d4021f37a0facfd",
 };
 
 const fb = firebase.initializeApp(firebaseConfig);
